@@ -104,6 +104,7 @@ class OUI(BaseIdentifier):
         return hash(self._value)
 
     def __eq__(self, other):
+        """TODO: Implement this function"""
         if not isinstance(other, OUI):
             try:
                 other = self.__class__(other)

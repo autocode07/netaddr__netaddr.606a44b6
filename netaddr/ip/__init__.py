@@ -641,7 +641,8 @@ class IPAddress(BaseIP):
         :return: an `IPAddress` object based on this one with its integer
             value left shifted by ``numbits``.
         """
-        return self.__class__(self._value << numbits, self._module.version)
+        shifted_value = int(self) << numbits
+        return self.__class__(shifted_value)
 
     def __rshift__(self, numbits):
         """
