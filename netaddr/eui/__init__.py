@@ -461,16 +461,7 @@ class EUI(BaseIdentifier):
         return self._dialect
 
     def _validate_dialect(self, value):
-        if value is None:
-            if self._module is _eui64:
-               return eui64_base
-            else:
-                return mac_eui48
-        else:
-            if hasattr(value, 'word_size') and hasattr(value, 'word_fmt'):
-                return value
-            else:
-                raise TypeError('custom dialects should subclass mac_eui48!')
+        pass
 
     def _set_dialect(self, value):
         self._dialect = self._validate_dialect(value)
